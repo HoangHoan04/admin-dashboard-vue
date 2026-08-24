@@ -1,0 +1,27 @@
+:root {
+  --primary: #3b82f6;
+  --primary-foreground: #ffffff;
+  --primary-muted: rgba(59, 130, 246, 0.1);
+  --background: #ffffff;
+  --background-card: #ffffff;
+  --foreground: #1f2937;
+  --muted: #f3f4f6;
+  --muted-foreground: #6b7280;
+  --border: #e5e7eb;
+  --radius: 8px;
+  --sidebar-width: 260px;
+  --sidebar-collapsed-width: 70px;
+  --navbar-height: 64px;
+  --footer-height: 56px;
+  --font-family: 'Inter', sans-serif;
+}
+
+.dark {
+  --background: #09090b;
+  --background-card: #121215;
+  --foreground: #f4f4f5;
+  --muted: #18181b;
+  --muted-foreground: #a1a1aa;
+  --border: #27272a;
+  --primary-muted: rgba(59, 130, 246, 0.18);
+}
