@@ -4,6 +4,7 @@ import { useRouter } from "vue-router";
 import { useDashboardStore } from "@/stores/dashboard";
 import { getUser, logout } from "@/utils/auth";
 import { useI18n } from "vue-i18n";
+import { runCircularThemeTransition } from "@/utils/themeTransition";
 import {
   MenuFoldOutlined,
   MenuUnfoldOutlined,
@@ -39,10 +40,12 @@ function toggleFullscreen() {
   }
 }
 
-function toggleTheme() {
+function toggleTheme(event: MouseEvent) {
   const current = dashboardStore.settings.theme;
   const next = current === "dark" ? "light" : "dark";
-  dashboardStore.updateSettings({ theme: next });
+  runCircularThemeTransition(event, () => {
+    dashboardStore.updateSettings({ theme: next });
+  });
 }
 
 function toggleLanguage() {

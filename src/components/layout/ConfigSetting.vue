@@ -8,9 +8,17 @@ import {
   CopyOutlined,
 } from "@ant-design/icons-vue";
 import { message } from "ant-design-vue";
+import { runCircularThemeTransition } from "@/utils/themeTransition";
 
 const dashboardStore = useDashboardStore();
 const { t } = useI18n();
+
+function onThemeChange(e: any) {
+  const val = e.target.value;
+  runCircularThemeTransition(e, () => {
+    dashboardStore.updateSettings({ theme: val });
+  });
+}
 
 const visible = computed({
   get: () => dashboardStore.isConfigOpen,
@@ -64,7 +72,7 @@ function handleReset() {
           <h4>{{ t('configSetting.theme') }}</h4>
           <a-radio-group
             :value="dashboardStore.settings.theme"
-            @change="(e: any) => dashboardStore.updateSettings({ theme: e.target.value })"
+            @change="onThemeChange"
           >
             <a-radio-button value="light">{{ t('configSetting.themeLight') }}</a-radio-button>
             <a-radio-button value="dark">{{ t('configSetting.themeDark') }}</a-radio-button>
